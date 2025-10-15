@@ -1,9 +1,9 @@
 {% extends 'core/base.html' %}
 
 {% block content %}
-<section id="cart-section" style="min-height: 80vh; padding: 100px 20px 60px;">
+<section id="cart-section" style="min-height: 80vh; padding: 100px 20px 60px; background-color: black">
     <div class="container" style="max-width: 1200px;">
-        <h2 style="color: var(--text-light); margin-bottom: 3rem;">Shopping Cart</h2>
+        <h2 style="color: var(--text-light); margin-bottom: 3rem; font-size: 30px; ">Shopping Cart</h2>
 
         {% if messages %}
             {% for message in messages %}
@@ -45,7 +45,7 @@
                                 <label style="color: var(--text-medium); margin-right: 5px;">Qty:</label>
                                 <input type="number" name="quantity" value="{{ cart_item.quantity }}" min="1" max="10"
                                        style="width: 60px; padding: 5px; background-color: var(--bg-dark); border: 1px solid #444; color: var(--text-light); border-radius: 5px; text-align: center;">
-                                <button type="submit" class="btn" style="padding: 5px 15px; font-size: 0.9rem;">Update</button>
+                                <button type="submit" class="btn" style="padding: 5px 15px; margin-bottom: 30px; font-size: 0.9rem; color: white">Update</button>
                             </form>
                         </div>
 
@@ -80,7 +80,7 @@
                     <span style="color: var(--neon-red); font-size: 1.5rem; font-weight: bold;">R{{ cart.get_total_price }}</span>
                 </div>
 
-                <a href="{% url 'cart:checkout' %}" class="btn" style="width: 100%; text-align: center; display: block; margin-bottom: 10px;">Proceed to Checkout</a>
+                <a href="{% url 'cart:checkout' %}" class="btn" style="width: 100%; text-align: center; display: block; margin-bottom: 10px; color: white">Proceed to Checkout</a>
                 <a href="{% url 'cart:clear_cart' %}" class="btn" 
                    style="width: 100%; text-align: center; display: block; background-color: transparent; border: 2px solid var(--neon-red); color: var(--neon-red);"
                    onclick="return confirm('Clear entire cart?');">
@@ -97,4 +97,57 @@
         {% endif %}
     </div>
 </section>
+
+    <!-- info section -->
+    <footer class="info_section layout_padding2">
+      <div class="container">
+        <div class="row">
+          <div class="">
+            <div class="logo_detail">
+              <div class="logo-box">
+                <a class="navbar-brand" href="index.html">
+                  <span style="font-weight:bold; font-size: 50px">BarcaUtdHub</span>
+                </a>
+              </div>
+              <p>Where Barca pride meets United passion -
+                bringing you bold, stylish fan gear that celebrates football
+                greatness.
+              </p>
+            </div>
+          </div>
+          <div class="">
+            <div class="address_box">
+              <h5 style="font-size: 20px">Address</h5>
+              <a href="#">
+                <i class="fa fa-map-marker" ></i>
+                passages of Lorem Ipsum available, but the majority have
+              </a>
+              <a href="#">
+                <i class="fa fa-phone" ></i>
+                (+27)625673289
+              </a>
+              <a href="#">
+                <i class="fa fa-envelope"></i>
+                BarcaUtdHub@gmail.com
+              </a>
+            </div>
+          </div>
+            <div class="social_box">
+              <a href="">
+                <i class="fab fa-facebook" aria-hidden="true"></i>
+              </a>
+              <a href="">
+                <i class="fab fa-twitter" aria-hidden="true"></i>
+              </a>
+              <a href="">
+                <i class="fab fa-linkedin" aria-hidden="true"></i>
+              </a>
+              <a href="">
+                <i class="fab fa-instagram" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
 {% endblock %}

@@ -4,7 +4,7 @@
 {% block content %}
 <section id="contact" style="padding-top: 100px; min-height: 100vh;">
     <div class="container">
-        <h2>Contact Us</h2>
+        <h2 style="color: white; font-size: 30px">Contact Us</h2>
         <p style="text-align: center; color: var(--text-medium); margin-bottom: 3rem;">
             Have questions? We'd love to hear from you!
         </p>
@@ -12,7 +12,7 @@
         <!-- Success/Error Messages -->
         {% if messages %}
             {% for message in messages %}
-                <div class="alert alert-{{ message.tags }}" style="max-width: 700px; margin: 0 auto 2rem auto; padding: 15px; border-radius: 8px; 
+                <div class="alert alert-{{ message.tags }}" style="max-width: 700px; margin: 0 auto 2rem auto; padding: 15px; border-radius: 8px; color: white;
                      {% if message.tags == 'success' %}background-color: #10b981; color: white;{% else %}background-color: #ef4444; color: white;{% endif %}">
                     {{ message }}
                 </div>
@@ -63,151 +63,66 @@
                 {% endif %}
             </div>
 
-            <button type="submit" class="btn">Send Message</button>
+            <button type="submit" style="color: white; background-color: red" class="btn">Send Message</button>
         </form>
 
         <!-- Contact Info -->
-        <div class="contact-info">
-            <p><strong>Email:</strong> info@barcautdhub.com</p>
-            <p><strong>Phone:</strong> +27 123 456 7890</p>
-            <p><strong>Location:</strong> Rosebank, Cape Town, South Africa</p>
+    <!-- info section -->
+    <footer style="margin-top:20px" class="info_section layout_padding2">
+      <div class="container">
+        <div class="row">
+          <div class="">
+            <div class="logo_detail">
+              <div class="logo-box">
+                <a class="navbar-brand" href="index.html">
+                  <span style="font-weight:bold; font-size: 50px">BarcaUtdHub</span>
+                </a>
+              </div>
+              <p>Where Barca pride meets United passion -
+                bringing you bold, stylish fan gear that celebrates football
+                greatness.
+              </p>
+            </div>
+          </div>
+          <div class="">
+            <div class="address_box">
+              <h5 style="font-size: 20px">Address</h5>
+              <a href="#">
+                <i class="fa fa-map-marker" ></i>
+                passages of Lorem Ipsum available, but the majority have
+              </a>
+              <a href="#">
+                <i class="fa fa-phone" ></i>
+                (+27)625673289
+              </a>
+              <a href="#">
+                <i class="fa fa-envelope"></i>
+                BarcaUtdHub@gmail.com
+              </a>
+            </div>
+          </div>
+            <div class="social_box">
+              <a href="">
+                <i class="fab fa-facebook" aria-hidden="true"></i>
+              </a>
+              <a href="">
+                <i class="fab fa-twitter" aria-hidden="true"></i>
+              </a>
+              <a href="">
+                <i class="fab fa-linkedin" aria-hidden="true"></i>
+              </a>
+              <a href="">
+                <i class="fab fa-instagram" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
         </div>
-    </div>
-</section>
+      </div>
+    </footer>
 {% endblock %}
 
-{% block extra_css %}
-<style>
-    .error-message {
-        color: #ef4444;
-        font-size: 0.875rem;
-        display: block;
-        margin-top: 5px;
-    }
-    
-    .form-group input.error,
-    .form-group textarea.error {
-        border-color: #ef4444 !important;
-    }
-    
-    .form-group input.success,
-    .form-group textarea.success {
-        border-color: #10b981 !important;
-    }
 
-    /* Light placeholder text styling */
-    #contact-form input::placeholder,
-    #contact-form textarea::placeholder {
-        color: #9ca3af !important;
-        opacity: 1;
-    }
 
-    /* Firefox compatibility */
-    #contact-form input::-moz-placeholder,
-    #contact-form textarea::-moz-placeholder {
-        color: #9ca3af !important;
-        opacity: 1;
-    }
-
-    /* Webkit browsers (Chrome, Safari, Edge) */
-    #contact-form input::-webkit-input-placeholder,
-    #contact-form textarea::-webkit-input-placeholder {
-        color: #9ca3af !important;
-        opacity: 1;
-    }
-
-    /* Microsoft Edge */
-    #contact-form input:-ms-input-placeholder,
-    #contact-form textarea:-ms-input-placeholder {
-        color: #9ca3af !important;
-        opacity: 1;
-    }
-</style>
-{% endblock %}
-
-{% block extra_js %}
-<!-- JavaScript Client-Side Validation -->
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    document.getElementById('contact-form').addEventListener('submit', function(e) {
-        let isValid = true;
-        
-        // Clear previous errors
-        document.querySelectorAll('.error-message').forEach(el => el.textContent = '');
-        document.querySelectorAll('.error, .success').forEach(el => {
-            el.classList.remove('error', 'success');
-        });
-        
-        // Get form fields
-        const name = document.getElementById('id_name');
-        const email = document.getElementById('id_email');
-        const subject = document.getElementById('id_subject');
-        const message = document.getElementById('id_message');
-        
-        // Validate Name
-        if (name.value.trim().length < 3) {
-            document.getElementById('name-error').textContent = 'Name must be at least 3 characters';
-            name.classList.add('error');
-            isValid = false;
-        } else {
-            name.classList.add('success');
-        }
-        
-        // Validate Email
-        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!emailPattern.test(email.value.trim())) {
-            document.getElementById('email-error').textContent = 'Please enter a valid email address';
-            email.classList.add('error');
-            isValid = false;
-        } else {
-            email.classList.add('success');
-        }
-        
-        // Validate Subject
-        if (subject.value.trim().length < 3) {
-            document.getElementById('subject-error').textContent = 'Subject must be at least 3 characters';
-            subject.classList.add('error');
-            isValid = false;
-        } else {
-            subject.classList.add('success');
-        }
-        
-        // Validate Message
-        if (message.value.trim().length < 10) {
-            document.getElementById('message-error').textContent = 'Message must be at least 10 characters';
-            message.classList.add('error');
-            isValid = false;
-        } else {
-            message.classList.add('success');
-        }
-        
-        // Prevent submission if invalid
-        if (!isValid) {
-            e.preventDefault();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-    });
-
-    // Real-time validation
-    document.querySelectorAll('#contact-form input, #contact-form textarea').forEach(field => {
-        field.addEventListener('blur', function() {
-            // Trigger validation on blur
-            const errorSpan = document.getElementById(this.id.replace('id_', '') + '-error');
-            
-            if (this.value.trim().length === 0) {
-                errorSpan.textContent = 'This field is required';
-                this.classList.add('error');
-                this.classList.remove('success');
-            } else {
-                errorSpan.textContent = '';
-                this.classList.remove('error');
-                this.classList.add('success');
-            }
-        });
-    });
-});
-</script>
-{% endblock %}
 
 
 

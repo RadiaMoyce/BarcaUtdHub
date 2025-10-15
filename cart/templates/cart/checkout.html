@@ -1,9 +1,9 @@
 {% extends 'core/base.html' %}
 
 {% block content %}
-<section id="checkout-section" style="min-height: 80vh; padding: 100px 20px 60px;">
+<section id="checkout-section" style="min-height: 80vh; padding: 100px 20px 60px; background-color: black">
     <div class="container" style="max-width: 1200px;">
-        <h2 style="color: var(--text-light); margin-bottom: 3rem;">Checkout</h2>
+        <h2 style="color: var(--text-light); margin-bottom: 3rem; font-size: 30px">Checkout</h2>
 
         {% if messages %}
             {% for message in messages %}
@@ -17,14 +17,14 @@
         <div style="display: grid; grid-template-columns: 1fr 400px; gap: 30px;">
             
             <!-- Checkout Form -->
-            <div class="checkout-form" style="background-color: var(--bg-secondary); padding: 30px; border-radius: 10px;">
+            <div class="checkout-form" style="background-color: var(--bg-secondary); padding: 30px; border-radius: 10px; ">
                 <h3 style="color: var(--neon-red); margin-bottom: 25px; border-bottom: 2px solid var(--neon-red); padding-bottom: 10px;">Shipping Information</h3>
                 
                 <form method="post">
                     {% csrf_token %}
                     
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
-                        <div style="grid-column: 1 / -1;">
+                        <div style="grid-column: 1 / -1; color: red;">
                             {{ form.full_name }}
                         </div>
                         
@@ -32,11 +32,11 @@
                             {{ form.email }}
                         </div>
                         
-                        <div style="grid-column: 1 / -1;">
+                        <div style="grid-column: 1 / -1; color: red">
                             {{ form.phone }}
                         </div>
                         
-                        <div style="grid-column: 1 / -1;">
+                        <div style="grid-column: 1 / -1; color: var(--text-medium);">
                             {{ form.address }}
                         </div>
                         
@@ -58,7 +58,7 @@
                     {{ form.payment_method }}
 
                     <div style="margin-top: 30px; display: flex; gap: 15px;">
-                        <button type="submit" class="btn" style="flex: 1;">Place Order</button>
+                        <button type="submit" class="btn" style="flex: 1; color: white">Place Order</button>
                         <a href="{% url 'cart:cart_detail' %}" class="btn" style="flex: 1; background-color: transparent; border: 2px solid var(--neon-red); color: var(--neon-red); text-align: center; text-decoration: none; display: flex; align-items: center; justify-content: center;">
                             Back to Cart
                         </a>
@@ -110,11 +110,11 @@
     </div>
 </section>
 
-<style>
+{% comment %} <style>
 @media (max-width: 768px) {
     div[style*="grid-template-columns: 1fr 400px"] {
         grid-template-columns: 1fr !important;
     }
 }
-</style>
+</style> {% endcomment %}
 {% endblock %}
