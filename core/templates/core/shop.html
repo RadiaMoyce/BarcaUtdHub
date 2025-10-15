@@ -1,0 +1,396 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Shop - BarcaUtdHub{% endblock %}
+
+{% block content %}
+
+<section style="padding: 100px 20px 60px; min-height: 100vh;">
+    <div class="container" style="max-width: 1200px; margin: 0 auto;">
+        <h2 style="text-align: center; color: var(--text-light); margin-bottom: 3rem;">Shop All Products</h2>
+        
+        {% if items %}
+            <div class="products-grid">
+                {% for item in items %}
+                    <div class="product-card">
+                        {% if item.image %}
+                            <img src="{{ item.image.url }}" alt="{{ item.name }}">
+                        {% else %}
+                            <div style="width: 100%; height: 280px; background-color: #444; display: flex; align-items: center; justify-content: center; color: var(--text-medium);">
+                                No Image
+                            </div>
+                        {% endif %}
+                        
+                        <div class="product-info">
+                            <h3>{{ item.name }}</h3>
+                            <p>{{ item.description|truncatewords:15 }}</p>
+                            <p class="product-price">R{{ item.price }}</p>
+                            
+                            {% if request.user.is_authenticated %}
+                                <a href="{% url 'cart:add_to_cart' item.id %}" class="btn">Add to Cart</a>
+                            {% else %}
+                                <a href="{% url 'core:login' %}" class="btn">Login to Purchase</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div style="text-align: center; padding: 60px 20px;">
+                <h3 style="color: var(--text-medium); font-size: 1.5rem;">No products available at the moment</h3>
+                <p style="color: var(--text-medium); margin-top: 10px;">Check back soon!</p>
+            </div>
+        {% endif %}
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_css %}
+<style>
+/* --- Product Card Styles --- */
+.product-card {
+    background-color: var(--bg-dark);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid #444;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(255, 0, 0, 0.4);
+    border-color: var(--neon-red);
+}
+
+.product-card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.product-card:hover img {
+    transform: scale(1.08);
+}
+
+.product-info {
+    padding: 25px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.product-info h3 {
+    font-size: 1.4rem;
+    color: var(--neon-red);
+    margin-bottom: 12px;
+    font-family: var(--font-secondary);
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-info p {
+    font-size: 0.95rem;
+    color: var(--text-medium);
+    margin-bottom: 15px;
+    line-height: 1.5;
+    flex-grow: 1;
+}
+
+.product-price {
+    font-size: 1.8rem;
+    color: var(--text-light);
+    font-weight: bold;
+    margin-bottom: 20px !important;
+    text-shadow: 0 0 10px rgba(255, 0, 0, 0.3);
+}
+
+.product-info .btn {
+    margin-top: auto;
+    width: 100%;
+    padding: 14px 20px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.product-info .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(255, 0, 0, 0.5);
+}
+
+/* --- Product Grid Layout --- */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+    padding: 20px 0;
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 768px) {
+    .products-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 20px;
+    }
+
+    .product-card img {
+        height: 220px;
+    }
+
+    .product-info {
+        padding: 20px;
+    }
+
+    .product-info h3 {
+        font-size: 1.2rem;
+        min-height: 35px;
+    }
+
+    .product-price {
+        font-size: 1.5rem;
+    }
+}
+
+
+
+@media (max-width: 480px) {
+    .products-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .product-card img {
+        height: 250px;
+    }
+}
+</style>
+{% endblock %}
+
+
+
+
+
+
+
+
+
+
+{% comment %} {% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Shop - BarcaUtdHub{% endblock %}
+
+{% block content %}
+
+<div class="product-card">
+    <img src="{{ item.image.url }}" alt="{{ item.name }}">
+    <div class="product-info">
+        <h3>{{ item.name }}</h3>
+        <p>{{ item.description|truncatewords:15 }}</p>
+        <p class="product-price">R{{ item.price }}</p>
+        
+        {% if request.user.is_authenticated %}
+            <a href="{% url 'cart:add_to_cart' item.id %}" class="btn">Add to Cart</a>
+        {% else %}
+            <a href="{% url 'core:login' %}" class="btn">Login to Purchase</a>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_css %}
+<style>
+   /* --- Product Card Styles --- */
+.product-card {
+    background-color: var(--bg-dark);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid #444;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(255, 0, 0, 0.4);
+    border-color: var(--neon-red);
+}
+
+.product-card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.product-card:hover img {
+    transform: scale(1.08);
+}
+
+.product-info {
+    padding: 25px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.product-info h3 {
+    font-size: 1.4rem;
+    color: var(--neon-red);
+    margin-bottom: 12px;
+    font-family: var(--font-secondary);
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-info p {
+    font-size: 0.95rem;
+    color: var(--text-medium);
+    margin-bottom: 15px;
+    line-height: 1.5;
+    flex-grow: 1;
+}
+
+.product-price {
+    font-size: 1.8rem;
+    color: var(--text-light);
+    font-weight: bold;
+    margin-bottom: 20px !important;
+    text-shadow: 0 0 10px rgba(255, 0, 0, 0.3);
+}
+
+.product-info .btn {
+    margin-top: auto;
+    width: 100%;
+    padding: 14px 20px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.product-info .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(255, 0, 0, 0.5);
+}
+
+/* --- Product Grid Layout --- */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+    padding: 20px 0;
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 768px) {
+    .products-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 20px;
+    }
+
+    .product-card img {
+        height: 220px;
+    }
+
+    .product-info {
+        padding: 20px;
+    }
+
+    .product-info h3 {
+        font-size: 1.2rem;
+        min-height: 35px;
+    }
+
+    .product-price {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .products-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .product-card img {
+        height: 250px;
+    }
+}
+</style>
+{% endblock %}
+
+
+
+
+
+
+
+
+
+
+
+{% comment %}
+{% extends 'core/base.html ' %}
+{% load static%}
+
+{% block title%} Contact {% endblock%}
+
+{% block content %}
+<div>
+        <h2>Newest items</h2>
+   
+        <div>
+            {% for item in items %}
+                <div>
+                    <a href="{% url 'item:detail' item.id %}">
+                        <div>
+                            <img src="{{ item.image.url }}">
+                        </div>
+
+                        <div>
+                            <h2 class="text-2xl">{{ item.name }}</h2>
+                            <p>Price: {{ item.price }}</p>
+                        </div>
+                    </a>
+                </div>
+            {% endfor %}
+        </div>
+</div>
+{% endblock %} {% endcomment %}
+
+{% comment %} <div class="mt-6 ps-6 py-12 ">
+    <h1 class="mb-12 text-2xl text-center">Newest items</h1>
+
+    <div class="grid grid-cols-3 gap-3">
+        {% for item in items %}
+            <div>
+                <a href="#">
+                    <div>
+                        <img src="{{ item.image.url }}" class="rounded-t-xl" alt="">
+                    </div>
+
+                    <div class="p-6 bg-white rounded-b-xl">
+                        <h2 class="text-2xl">{{ item.name }}</h2>
+                        <p><p class="text-gray-500">Price: {{ item.price }}</p></p>
+                    </div>
+                </a>
+            </div>
+        {% endfor %}
+        
+    </div>
+
+</div> {% endcomment %} 

@@ -1,0 +1,213 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block content %}
+<section id="contact" style="padding-top: 100px; min-height: 100vh;">
+    <div class="container">
+        <h2>Contact Us</h2>
+        <p style="text-align: center; color: var(--text-medium); margin-bottom: 3rem;">
+            Have questions? We'd love to hear from you!
+        </p>
+
+        <!-- Success/Error Messages -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}" style="max-width: 700px; margin: 0 auto 2rem auto; padding: 15px; border-radius: 8px; 
+                     {% if message.tags == 'success' %}background-color: #10b981; color: white;{% else %}background-color: #ef4444; color: white;{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <!-- Contact Form -->
+        <form id="contact-form" method="POST" novalidate>
+            {% csrf_token %}
+            
+            <!-- Name Field -->
+            <div class="form-group">
+                <label for="{{ form.name.id_for_label }}">Name *</label>
+                {{ form.name }}
+                <span class="error-message" id="name-error"></span>
+                {% if form.name.errors %}
+                    <span class="error-message">{{ form.name.errors.0 }}</span>
+                {% endif %}
+            </div>
+
+            <!-- Email Field -->
+            <div class="form-group">
+                <label for="{{ form.email.id_for_label }}">Email *</label>
+                {{ form.email }}
+                <span class="error-message" id="email-error"></span>
+                {% if form.email.errors %}
+                    <span class="error-message">{{ form.email.errors.0 }}</span>
+                {% endif %}
+            </div>
+
+            <!-- Subject Field -->
+            <div class="form-group">
+                <label for="{{ form.subject.id_for_label }}">Subject *</label>
+                {{ form.subject }}
+                <span class="error-message" id="subject-error"></span>
+                {% if form.subject.errors %}
+                    <span class="error-message">{{ form.subject.errors.0 }}</span>
+                {% endif %}
+            </div>
+
+            <!-- Message Field -->
+            <div class="form-group">
+                <label for="{{ form.message.id_for_label }}">Message *</label>
+                {{ form.message }}
+                <span class="error-message" id="message-error"></span>
+                {% if form.message.errors %}
+                    <span class="error-message">{{ form.message.errors.0 }}</span>
+                {% endif %}
+            </div>
+
+            <button type="submit" class="btn">Send Message</button>
+        </form>
+
+        <!-- Contact Info -->
+        <div class="contact-info">
+            <p><strong>Email:</strong> info@barcautdhub.com</p>
+            <p><strong>Phone:</strong> +27 123 456 7890</p>
+            <p><strong>Location:</strong> Rosebank, Cape Town, South Africa</p>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .error-message {
+        color: #ef4444;
+        font-size: 0.875rem;
+        display: block;
+        margin-top: 5px;
+    }
+    
+    .form-group input.error,
+    .form-group textarea.error {
+        border-color: #ef4444 !important;
+    }
+    
+    .form-group input.success,
+    .form-group textarea.success {
+        border-color: #10b981 !important;
+    }
+
+    /* Light placeholder text styling */
+    #contact-form input::placeholder,
+    #contact-form textarea::placeholder {
+        color: #9ca3af !important;
+        opacity: 1;
+    }
+
+    /* Firefox compatibility */
+    #contact-form input::-moz-placeholder,
+    #contact-form textarea::-moz-placeholder {
+        color: #9ca3af !important;
+        opacity: 1;
+    }
+
+    /* Webkit browsers (Chrome, Safari, Edge) */
+    #contact-form input::-webkit-input-placeholder,
+    #contact-form textarea::-webkit-input-placeholder {
+        color: #9ca3af !important;
+        opacity: 1;
+    }
+
+    /* Microsoft Edge */
+    #contact-form input:-ms-input-placeholder,
+    #contact-form textarea:-ms-input-placeholder {
+        color: #9ca3af !important;
+        opacity: 1;
+    }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<!-- JavaScript Client-Side Validation -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    document.getElementById('contact-form').addEventListener('submit', function(e) {
+        let isValid = true;
+        
+        // Clear previous errors
+        document.querySelectorAll('.error-message').forEach(el => el.textContent = '');
+        document.querySelectorAll('.error, .success').forEach(el => {
+            el.classList.remove('error', 'success');
+        });
+        
+        // Get form fields
+        const name = document.getElementById('id_name');
+        const email = document.getElementById('id_email');
+        const subject = document.getElementById('id_subject');
+        const message = document.getElementById('id_message');
+        
+        // Validate Name
+        if (name.value.trim().length < 3) {
+            document.getElementById('name-error').textContent = 'Name must be at least 3 characters';
+            name.classList.add('error');
+            isValid = false;
+        } else {
+            name.classList.add('success');
+        }
+        
+        // Validate Email
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailPattern.test(email.value.trim())) {
+            document.getElementById('email-error').textContent = 'Please enter a valid email address';
+            email.classList.add('error');
+            isValid = false;
+        } else {
+            email.classList.add('success');
+        }
+        
+        // Validate Subject
+        if (subject.value.trim().length < 3) {
+            document.getElementById('subject-error').textContent = 'Subject must be at least 3 characters';
+            subject.classList.add('error');
+            isValid = false;
+        } else {
+            subject.classList.add('success');
+        }
+        
+        // Validate Message
+        if (message.value.trim().length < 10) {
+            document.getElementById('message-error').textContent = 'Message must be at least 10 characters';
+            message.classList.add('error');
+            isValid = false;
+        } else {
+            message.classList.add('success');
+        }
+        
+        // Prevent submission if invalid
+        if (!isValid) {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    });
+
+    // Real-time validation
+    document.querySelectorAll('#contact-form input, #contact-form textarea').forEach(field => {
+        field.addEventListener('blur', function() {
+            // Trigger validation on blur
+            const errorSpan = document.getElementById(this.id.replace('id_', '') + '-error');
+            
+            if (this.value.trim().length === 0) {
+                errorSpan.textContent = 'This field is required';
+                this.classList.add('error');
+                this.classList.remove('success');
+            } else {
+                errorSpan.textContent = '';
+                this.classList.remove('error');
+                this.classList.add('success');
+            }
+        });
+    });
+});
+</script>
+{% endblock %}
+
+
+
