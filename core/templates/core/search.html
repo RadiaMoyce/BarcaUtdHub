@@ -4,9 +4,9 @@
 {% block content %}
 <section id="search-results">
     <div class="container">
-        <h2>Search Results</h2>
+        <h2 style="font-size: 30px; color: white">Search Results</h2>
         
-        <p class="search-info">
+        <p style="padding-bottom:15px" class="search-info">
             {% if query %}
                 Found {{ search_count }} result{{ search_count|pluralize }} for "<span class="search-query">{{ query }}</span>"
             {% else %}
@@ -31,7 +31,7 @@
                 <p class="product-price">R{{ item.price }}</p>
                 <p class="product-description">{{ item.description|truncatewords:15 }}</p>
                 
-                <a href="{% url 'item:detail' item.id %}" class="btn">View Details</a>
+                <a href="{% url 'item:detail' item.id %}" style="color: white" class="btn">View Details</a>
             </div>
             {% endfor %}
         </div>
@@ -49,109 +49,57 @@
         {% endif %}
     </div>
 </section>
-{% endblock %}
 
-{% block extra_css %}
-<style>
-    #search-results {
-        padding-top: 100px;
-        min-height: 100vh;
-    }
-
-    .search-info {
-        text-align: center;
-        color: var(--text-medium);
-        margin-bottom: 2rem;
-        font-size: 1.1rem;
-    }
-
-    .search-query {
-        color: var(--neon-red);
-        font-weight: bold;
-    }
-
-    /* 3-Column Grid Layout */
-    .services-grid {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 2rem;
-        margin-bottom: 3rem;
-    }
-
-    /* Responsive: 2 columns on tablets */
-    @media (max-width: 968px) {
-        .services-grid {
-            grid-template-columns: repeat(2, 1fr);
-        }
-    }
-
-    /* Responsive: 1 column on mobile */
-    @media (max-width: 640px) {
-        .services-grid {
-            grid-template-columns: 1fr;
-        }
-    }
-
-    .service-item {
-        background-color: var(--bg-medium, #1a1a1a);
-        padding: 1.5rem;
-        border-radius: 8px;
-        transition: transform 0.3s ease;
-    }
-
-    .service-item:hover {
-        transform: translateY(-5px);
-    }
-
-    .product-image {
-        width: 100%;
-        height: 250px;
-        object-fit: cover;
-        border-radius: 8px;
-        margin-bottom: 15px;
-    }
-
-    .product-image-placeholder {
-        width: 100%;
-        height: 250px;
-        background-color: var(--bg-dark);
-        border-radius: 8px;
-        margin-bottom: 15px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-
-    .product-image-placeholder span {
-        color: var(--text-medium);
-    }
-
-    .product-category {
-        color: var(--text-medium);
-        font-size: 0.9rem;
-        margin-bottom: 5px;
-    }
-
-    .product-description {
-        min-height: 60px;
-        color: var(--text-medium);
-    }
-
-    .service-item .btn {
-        width: 100%;
-        text-align: center;
-        display: block;
-    }
-
-    .empty-state {
-        text-align: center;
-        padding: 3rem;
-    }
-
-    .empty-message {
-        font-size: 1.2rem;
-        color: var(--text-medium);
-        margin-bottom: 1.5rem;
-    }
-</style>
+    <!-- info section -->
+    <footer class="info_section layout_padding2">
+      <div class="container">
+        <div class="row">
+          <div class="">
+            <div class="logo_detail">
+              <div class="logo-box">
+                <a class="navbar-brand" href="index.html">
+                  <span style="font-weight:bold; font-size: 50px">BarcaUtdHub</span>
+                </a>
+              </div>
+              <p>Where Barca pride meets United passion -
+                bringing you bold, stylish fan gear that celebrates football
+                greatness.
+              </p>
+            </div>
+          </div>
+          <div class="">
+            <div class="address_box">
+              <h5 style="font-size: 20px">Address</h5>
+              <a href="#">
+                <i class="fa fa-map-marker" ></i>
+                passages of Lorem Ipsum available, but the majority have
+              </a>
+              <a href="#">
+                <i class="fa fa-phone" ></i>
+                (+27)625673289
+              </a>
+              <a href="#">
+                <i class="fa fa-envelope"></i>
+                BarcaUtdHub@gmail.com
+              </a>
+            </div>
+          </div>
+            <div class="social_box">
+              <a href="">
+                <i class="fab fa-facebook" aria-hidden="true"></i>
+              </a>
+              <a href="">
+                <i class="fab fa-twitter" aria-hidden="true"></i>
+              </a>
+              <a href="">
+                <i class="fab fa-linkedin" aria-hidden="true"></i>
+              </a>
+              <a href="">
+                <i class="fab fa-instagram" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
 {% endblock %}
